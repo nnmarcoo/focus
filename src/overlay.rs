@@ -82,9 +82,10 @@ impl eframe::App for FocusApp {
             egui::Id::new("hints"),
         ));
 
-        // AT-SPI returns physical pixels; egui uses logical pixels.
+        // AT-SPI on Wayland returns logical pixels; egui also uses logical pixels.
         let ppp = ctx.pixels_per_point();
-        let scale = 1.0 / ppp;
+        let _ = ppp;
+        let scale = 1.0;
         eprintln!("focus: pixels_per_point={ppp}  viewport={:?}", ctx.viewport_rect());
         let typed_len = self.typed.len();
         let char_w = ctx.fonts_mut(|f| f.glyph_width(&egui::FontId::monospace(12.0), 'a'));
