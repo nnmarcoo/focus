@@ -1,0 +1,18 @@
+[package]
+name = "focus"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+atspi = { version = "0.29", features = ["tokio"] }
+# Disable accesskit — it pulls in accesskit_unix which uses zbus via futures-lite,
+# conflicting with our zbus/tokio compilation.
+eframe = { version = "0.34", default-features = false, features = ["wgpu", "default_fonts", "wayland", "x11"] }
+egui = "0.34"
+enigo = "0.6"
+raw-window-handle = "0.6"
+futures-lite = "2"
+rdev = "0.5"
+tokio = { version = "1.52", features = ["full"] }
+x11rb = "0.13"
+zbus = { version = "5.14", features = ["tokio"] }
